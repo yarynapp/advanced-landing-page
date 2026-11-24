@@ -510,6 +510,56 @@
         <p>Оберіть відповідь у тренажері та перегляньте пояснення до ситуації.</p>
         <a class="button button-primary !min-h-11 w-full sm:w-auto" href="#trainer">Перейти до тренажера</a>
       </section>
+
+      <section class="budget-widget section-block" id="budget-widget" aria-labelledby="budget-heading">
+        <div class="section-heading">
+          <h2 id="budget-heading">Калькулятор практичних занять</h2>
+          <p>Складіть орієнтовний бюджет і план підготовки до практичного іспиту.</p>
+        </div>
+        <div class="budget-layout">
+          <form class="budget-form" id="budget-form" novalidate>
+            <label class="budget-field" for="practice-hours">
+              <span>Годин практики залишилося</span>
+              <input id="practice-hours" name="practice-hours" type="text" value="10" inputmode="decimal" maxlength="16" required>
+            </label>
+            <label class="budget-field" for="hour-price">
+              <span>Вартість 1 години, грн</span>
+              <input id="hour-price" name="hour-price" type="text" value="800" inputmode="decimal" maxlength="16" required>
+            </label>
+            <label class="budget-field" for="transmission-type">
+              <span>Тип коробки передач</span>
+              <select id="transmission-type" name="transmission-type">
+                <option value="1">Механіка (МКПП) — стандартний тариф</option>
+                <option value="1.15">Автомат (АКПП) — коефіцієнт ×1.15</option>
+              </select>
+            </label>
+            <label class="flex min-h-11 items-center gap-3 text-sm font-semibold text-slate-700">
+              <input id="tsc-car-model" name="tsc-car-model" type="checkbox" class="h-5 w-5 shrink-0 accent-green-500">
+              <span>Практика на авто моделі ТСЦ (Toyota Corolla) (+150 грн/год)</span>
+            </label>
+            <button class="budget-submit" id="calc-budget-btn" type="submit">Розрахувати план підготовки</button>
+            <p class="budget-error" id="widget-error" role="alert" hidden></p>
+          </form>
+
+          <aside class="budget-result" aria-labelledby="budget-result-heading">
+            <p class="budget-result-label">Ваш орієнтовний план</p>
+            <h3 id="budget-result-heading">Результат розрахунку</h3>
+            <p class="budget-total" id="total-budget" aria-live="polite">—</p>
+            <p class="budget-result-caption">Загальний бюджет підготовки</p>
+            <dl class="budget-details">
+              <div>
+                <dt>Занять по 1,5 год</dt>
+                <dd id="budget-lessons">—</dd>
+              </div>
+              <div>
+                <dt>Вартість 1 години з урахуванням тарифу</dt>
+                <dd id="effective-hour-price">—</dd>
+              </div>
+            </dl>
+            <p class="budget-recommendation" id="budget-recommendation" aria-live="polite">Заповніть дані, щоб отримати рекомендацію.</p>
+          </aside>
+        </div>
+      </section>
     </main>
 
     <!-- Нижня частина сайту збирає довідкові посилання та контакти. -->
@@ -561,6 +611,7 @@
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
   <script src="js/app.js" defer></script>
   <script src="js/pdr-quiz.js" defer></script>
+  <script src="js/budget-widget.js" defer></script>
   <script src="assets/js/validation.js" defer></script>
 </body>
 </html>
