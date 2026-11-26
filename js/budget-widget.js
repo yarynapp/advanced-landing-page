@@ -3,9 +3,11 @@ const budgetForm = document.querySelector("#budget-form");
 if (budgetForm) {
   const practiceHoursInput = document.querySelector("#practice-hours");
   const hourPriceInput = document.querySelector("#hour-price");
+  const drivingSchoolSelect = document.querySelector("#driving-school");
   const transmissionTypeSelect = document.querySelector("#transmission-type");
   const tscCarModelCheckbox = document.querySelector("#tsc-car-model");
-  const errorMessage = document.querySelector("#widget-error");
+  const practiceHoursError = document.querySelector("#practice-hours-error");
+  const hourPriceError = document.querySelector("#hour-price-error");
   const totalOutput = document.querySelector("#total-budget");
   const lessonsOutput = document.querySelector("#budget-lessons");
   const effectiveHourPriceOutput = document.querySelector("#effective-hour-price");
@@ -15,8 +17,9 @@ if (budgetForm) {
   });
 
   function showError(message, invalidInput) {
-    errorMessage.textContent = message;
-    errorMessage.hidden = false;
+    const errorElement = invalidInput === practiceHoursInput ? practiceHoursError : hourPriceError;
+    errorElement.textContent = message;
+    errorElement.hidden = false;
     console.warn("[QA Validation Edge Case]:", message);
     totalOutput.textContent = "—";
     lessonsOutput.textContent = "—";
@@ -64,7 +67,10 @@ if (budgetForm) {
 
   function calculateBudget(event) {
     event.preventDefault();
-    errorMessage.hidden = true;
+    practiceHoursError.textContent = "";
+    practiceHoursError.hidden = true;
+    hourPriceError.textContent = "";
+    hourPriceError.hidden = true;
     practiceHoursInput.removeAttribute("aria-invalid");
     hourPriceInput.removeAttribute("aria-invalid");
 
@@ -101,6 +107,7 @@ if (budgetForm) {
     console.log("Розрахунок бюджету GetDrive:", {
       hours,
       hourlyPrice,
+      drivingSchool: drivingSchoolSelect.selectedOptions[0].textContent,
       transmissionMultiplier,
       tscCarExtra,
       effectiveHourPrice,
@@ -108,6 +115,11 @@ if (budgetForm) {
       total,
     });
   }
+
+  drivingSchoolSelect.addEventListener("change", () => {
+    hourPriceInput.value = drivingSchoolSelect.value;
+    calculateBudget(new Event("submit", { cancelable: true }));
+  });
 
   budgetForm.addEventListener("submit", calculateBudget);
   calculateBudget(new Event("submit", { cancelable: true }));

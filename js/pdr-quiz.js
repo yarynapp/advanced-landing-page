@@ -105,6 +105,7 @@ function renderQuestion() {
   feedbackElement.className = "pdr-feedback";
   answerChecked = false;
   checkButton.hidden = false;
+  checkButton.textContent = "Перевірити відповідь";
   nextButton.hidden = true;
   resultElement.hidden = true;
   questionPanel.hidden = false;
@@ -152,6 +153,7 @@ optionsElement.addEventListener("change", (event) => {
 
   optionsElement.querySelectorAll(".pdr-option").forEach((label) => {
     label.classList.toggle("is-selected", label.contains(event.target));
+    label.classList.remove("is-incorrect", "is-correct");
   });
   feedbackElement.textContent = "";
   feedbackElement.className = "pdr-feedback";
@@ -167,13 +169,23 @@ checkButton.addEventListener("click", () => {
 
   const item = pdrQuestions[currentQuestion];
   const isCorrect = Number(selected.value) === item.correct;
+  if (!isCorrect) {
+    selected.closest(".pdr-option").classList.add("is-incorrect");
+    optionsElement.querySelector(`#pdr-answer-${item.correct}`).closest(".pdr-option").classList.add("is-correct");
+    feedbackElement.textContent = `Неправильно. Правильна відповідь: ${item.options[item.correct]}. ${item.explanation}`;
+    feedbackElement.classList.add("is-incorrect");
+    checkButton.textContent = "Спробувати ще раз";
+    return;
+  }
+
   answerChecked = true;
-  correctAnswers += Number(isCorrect);
+  correctAnswers += 1;
+  selected.closest(".pdr-option").classList.add("is-correct");
   optionsElement.querySelectorAll('input[name="pdr-answer"]').forEach((input) => {
     input.disabled = true;
   });
-  feedbackElement.textContent = `${isCorrect ? "Правильно. " : "Неправильно. "}${item.explanation}`;
-  feedbackElement.classList.add(isCorrect ? "is-correct" : "is-incorrect");
+  feedbackElement.textContent = `Правильно. ${item.explanation}`;
+  feedbackElement.classList.add("is-correct");
   scoreLabel.textContent = `Правильних відповідей: ${correctAnswers}`;
   checkButton.hidden = true;
   nextButton.hidden = false;

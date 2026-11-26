@@ -46,6 +46,7 @@
           <a class="inline-flex min-h-11 items-center px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700" href="#pdr-quiz">Тест ПДР</a>
         </nav>
 
+        <a class="header-calculator-link focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700" href="#budget-widget">Калькулятор</a>
         <a class="button button-small button-dark hidden !min-h-9 !px-3 md:inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700" href="#routes">Увійти</a>
         <details class="mobile-navigation block md:hidden">
           <summary aria-label="Перемкнути меню навігації" aria-controls="mobile-navigation-links" class="!min-h-11 !min-w-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
@@ -59,6 +60,7 @@
             <a class="inline-flex min-h-11 items-center px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700" href="#exam-location">Де іспит</a>
             <a class="inline-flex min-h-11 items-center px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700" href="#learning-video">Навчальні відео</a>
             <a class="inline-flex min-h-11 items-center px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700" href="#pdr-quiz">Тест ПДР</a>
+            <a class="inline-flex min-h-11 items-center px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700" href="#budget-widget">Калькулятор</a>
           </nav>
         </details>
       </div>
@@ -520,11 +522,23 @@
           <form class="budget-form" id="budget-form" novalidate>
             <label class="budget-field" for="practice-hours">
               <span>Годин практики залишилося</span>
-              <input id="practice-hours" name="practice-hours" type="text" value="10" inputmode="decimal" maxlength="16" required>
+              <input id="practice-hours" name="practice-hours" type="text" value="10" inputmode="decimal" maxlength="16" aria-describedby="practice-hours-error" required>
+              <p class="budget-error" id="practice-hours-error" role="alert" hidden></p>
+            </label>
+            <label class="budget-field" for="driving-school">
+              <span>Автошкола Львова</span>
+              <select id="driving-school" name="driving-school" aria-describedby="hour-price-note">
+                <option value="800">Антарес — 800 грн/год</option>
+                <option value="900">Магістраль — 900 грн/год</option>
+                <option value="750">Сигнал — 750 грн/год</option>
+                <option value="700">Автошкола «Львів» — 700 грн/год</option>
+              </select>
+              <span id="hour-price-note" class="budget-field-note">Тариф орієнтовний; уточнюйте актуальну вартість в автошколі.</span>
             </label>
             <label class="budget-field" for="hour-price">
               <span>Вартість 1 години, грн</span>
-              <input id="hour-price" name="hour-price" type="text" value="800" inputmode="decimal" maxlength="16" required>
+              <input id="hour-price" name="hour-price" type="text" value="800" inputmode="decimal" aria-describedby="hour-price-error" readonly required>
+              <p class="budget-error" id="hour-price-error" role="alert" hidden></p>
             </label>
             <label class="budget-field" for="transmission-type">
               <span>Тип коробки передач</span>
@@ -538,7 +552,6 @@
               <span>Практика на авто моделі ТСЦ (Toyota Corolla) (+150 грн/год)</span>
             </label>
             <button class="budget-submit" id="calc-budget-btn" type="submit">Розрахувати план підготовки</button>
-            <p class="budget-error" id="widget-error" role="alert" hidden></p>
           </form>
 
           <aside class="budget-result" aria-labelledby="budget-result-heading">
