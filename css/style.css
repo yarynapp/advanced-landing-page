@@ -376,7 +376,15 @@ svg {
 }
 
 .typed-accent {
+  display: block;
+  min-height: 2.2em;
   color: var(--color-green);
+}
+
+@media (max-width: 767px) {
+  .typed-accent {
+    min-height: 3.3em;
+  }
 }
 
 .hero-copy > p {
@@ -1203,6 +1211,7 @@ footer a:focus-visible {
 
 .reviews-swiper {
   overflow: hidden;
+  min-height: 22rem;
 }
 
 .reviews-swiper .swiper-slide {
