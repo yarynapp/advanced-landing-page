@@ -108,8 +108,16 @@ function saveAttempts() {
   }
 }
 
+const journalDateFormatter = new Intl.DateTimeFormat("uk-UA", {
+  day: "numeric",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
 function renderJournal() {
   journalList.replaceChildren();
+  const fragment = document.createDocumentFragment();
 
   const correctCount = attempts.filter((attempt) => attempt.correct).length;
   journalSummary.textContent = attempts.length
@@ -129,17 +137,13 @@ function renderJournal() {
     result.className = attempt.correct ? "journal-result is-correct" : "journal-result is-incorrect";
     result.textContent = attempt.correct ? "Правильно" : "Потрібно повторити";
     date.dateTime = attempt.date;
-    date.textContent = new Intl.DateTimeFormat("uk-UA", {
-      day: "numeric",
-      month: "short",
-      hour: "2-digit",
-      minute: "2-digit",
-    }).format(new Date(attempt.date));
+    date.textContent = journalDateFormatter.format(new Date(attempt.date));
 
     details.append(title, answer);
     item.append(details, result, date);
-    journalList.append(item);
+    fragment.append(item);
   });
+  journalList.append(fragment);
 }
 
 function renderQuestion() {

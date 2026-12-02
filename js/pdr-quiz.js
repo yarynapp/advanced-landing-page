@@ -126,7 +126,6 @@ function renderQuestion() {
   });
 
   questionPanel.classList.remove("is-changing");
-  void questionPanel.offsetWidth;
   questionPanel.classList.add("is-changing");
 }
 

@@ -4,7 +4,7 @@
   /* Color palette */
   --color-ink: #263342;
   --color-ink-soft: #3d4a55;
-  --color-muted: #697887;
+  --color-muted: #61717e;
   --color-green: #28645f;
   --color-green-dark: #205852;
   --color-green-light: #a7d3c5;
@@ -467,7 +467,7 @@ svg {
   position: absolute;
   right: var(--space-5);
   bottom: var(--space-6);
-  color: #7b8994;
+  color: #53616d;
   font-size: var(--font-size-xs);
 }
 
@@ -1030,7 +1030,7 @@ svg {
 }
 
 .scene-caption {
-  color: var(--color-muted);
+  color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
 }
 
@@ -1097,7 +1097,7 @@ svg {
 .quiz-feedback.is-incorrect,
 .journal-result.is-incorrect {
   background: #fbefef;
-  color: var(--color-danger);
+  color: #b43f4b;
 }
 
 .quiz-feedback.is-prompt {
@@ -1245,11 +1245,34 @@ footer a:focus-visible {
 }
 
 .reviews-controls .swiper-pagination-bullet {
+  width: 24px;
+  height: 24px;
+  margin: 0 2px;
+  border-radius: 50%;
+  background: transparent;
+  opacity: 1;
+  position: relative;
+}
+
+.reviews-controls .swiper-pagination-bullet::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
   background: var(--color-green);
 }
 
 .reviews-controls .swiper-pagination-bullet-active {
   opacity: 1;
+}
+
+.reviews-controls .swiper-pagination-bullet-active::after {
+  width: 12px;
+  height: 12px;
 }
 
 .reviewer {

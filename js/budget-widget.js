@@ -104,16 +104,6 @@ if (budgetForm) {
     effectiveHourPriceOutput.textContent = `${formatHryvnia.format(effectiveHourPrice)} грн`;
     recommendationOutput.textContent = getScheduleRecommendation(lessons);
 
-    console.log("Розрахунок бюджету GetDrive:", {
-      hours,
-      hourlyPrice,
-      drivingSchool: drivingSchoolSelect.selectedOptions[0].textContent,
-      transmissionMultiplier,
-      tscCarExtra,
-      effectiveHourPrice,
-      lessons,
-      total,
-    });
   }
 
   drivingSchoolSelect.addEventListener("change", () => {
