@@ -368,6 +368,7 @@ svg {
 
 .hero-copy h1 {
   max-width: 560px;
+  min-height: 2.5em;
   margin-bottom: var(--space-6);
   font-family: var(--font-family-heading);
   font-size: clamp(32px, 4vw, 46px);
@@ -375,16 +376,13 @@ svg {
   letter-spacing: -0.04em;
 }
 
-.typed-accent {
-  display: block;
-  min-height: 2.2em;
-  color: var(--color-green);
+.typed-accent,
+.typed-cursor {
+  display: inline;
 }
 
-@media (max-width: 767px) {
-  .typed-accent {
-    min-height: 3.3em;
-  }
+.typed-accent {
+  color: var(--color-green);
 }
 
 .hero-copy > p {
