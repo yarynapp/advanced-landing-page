@@ -274,6 +274,22 @@ document.addEventListener("DOMContentLoaded", () => {
     console.error("Не вдалося завантажити Typed.js для Hero-секції.");
   }
 
+  document.querySelectorAll(".embed-placeholder").forEach((placeholder) => {
+    placeholder.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = placeholder.dataset.embedSrc;
+      iframe.title = placeholder.dataset.embedTitle;
+      iframe.loading = "eager";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+      if (placeholder.dataset.embedAllow) {
+        iframe.allow = placeholder.dataset.embedAllow;
+      }
+      placeholder.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
+
   document.querySelectorAll(".route-image-link").forEach((link) => {
     const svg = link.querySelector("svg");
     if (!svg) {
@@ -288,39 +304,62 @@ document.addEventListener("DOMContentLoaded", () => {
     link.href = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(imageMarkup)}`;
   });
 
-  if (window.Fancybox && typeof window.Fancybox.bind === "function") {
-    window.Fancybox.bind("[data-fancybox='routes-gallery']", {
-      Carousel: { Transition: "fade" },
-      Images: { Panzoom: { maxScale: 3 } },
-    });
-  } else if (document.querySelector("[data-fancybox='routes-gallery']")) {
-    console.error("Не вдалося завантажити Fancybox для галереї маршрутів.");
-  }
+  let librariesInitialized = false;
+  const initializeInteractiveLibraries = () => {
+    if (librariesInitialized) return;
+    librariesInitialized = true;
 
-  if (typeof window.Swiper === "function") {
-    new window.Swiper(".reviews-swiper", {
-      loop: true,
-      spaceBetween: 30,
-      autoplay: {
-        delay: 3500,
-        disableOnInteraction: false,
-        pauseOnMouseEnter: true,
-      },
-      navigation: {
-        nextEl: ".reviews-swiper .swiper-button-next",
-        prevEl: ".reviews-swiper .swiper-button-prev",
-      },
-      pagination: {
-        el: ".reviews-swiper .swiper-pagination",
-        clickable: true,
-      },
-      breakpoints: {
-        320: { slidesPerView: 1 },
-        768: { slidesPerView: 2 },
-        1024: { slidesPerView: 3 },
-      },
-    });
-  } else if (document.querySelector(".reviews-swiper")) {
-    console.error("Не вдалося завантажити Swiper для слайдера відгуків.");
+    if (window.Fancybox && typeof window.Fancybox.bind === "function") {
+      window.Fancybox.bind("[data-fancybox='routes-gallery']", {
+        Carousel: { Transition: "fade" },
+        Images: { Panzoom: { maxScale: 3 } },
+      });
+    } else if (document.querySelector("[data-fancybox='routes-gallery']")) {
+      console.error("Не вдалося завантажити Fancybox для галереї маршрутів.");
+    }
+
+    if (typeof window.Swiper === "function") {
+      new window.Swiper(".reviews-swiper", {
+        loop: true,
+        spaceBetween: 30,
+        autoplay: {
+          delay: 3500,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        },
+        navigation: {
+          nextEl: ".reviews-swiper .swiper-button-next",
+          prevEl: ".reviews-swiper .swiper-button-prev",
+        },
+        pagination: {
+          el: ".reviews-swiper .swiper-pagination",
+          clickable: true,
+        },
+        breakpoints: {
+          320: { slidesPerView: 1 },
+          768: { slidesPerView: 2 },
+          1024: { slidesPerView: 3 },
+        },
+      });
+    } else if (document.querySelector(".reviews-swiper")) {
+      console.error("Не вдалося завантажити Swiper для слайдера відгуків.");
+    }
+  };
+
+  const initializeOnInteraction = () => {
+    initializeInteractiveLibraries();
+    document.removeEventListener("pointerdown", initializeOnInteraction, true);
+    document.removeEventListener("keydown", initializeOnInteraction, true);
+    document.removeEventListener("touchstart", initializeOnInteraction, true);
+  };
+
+  document.addEventListener("pointerdown", initializeOnInteraction, true);
+  document.addEventListener("keydown", initializeOnInteraction, true);
+  document.addEventListener("touchstart", initializeOnInteraction, { capture: true, passive: true });
+
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(initializeOnInteraction, { timeout: 2000 });
+  } else {
+    window.setTimeout(initializeOnInteraction, 1000);
   }
 });
