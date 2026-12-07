@@ -1,844 +1,159 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="GetDrive – підготовка до практичного іспиту з водіння у Львові" />
-    <title>GetDrive – підготовка до іспиту з водіння у Львові</title>
-    <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html body {
-        font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      }
-
-      h1,
-      h2,
-      p {
-        line-height: 1.5;
-      }
-
-      .page {
-        max-width: 1200px;
-        min-height: 100vh;
-        margin-inline: auto;
-        background: #fff;
-      }
-
-      .container {
-        width: min(1120px, calc(100% - 64px));
-        margin-inline: auto;
-      }
-
-      .site-header {
-        min-height: 64px;
-        border-bottom: 1px solid #e2e8eb;
-        background: #fff;
-      }
-
-      main.container {
-        margin-top: 0;
-        padding-top: 0;
-      }
-
-      .header-content {
-        min-height: 64px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 28px;
-      }
-
-      .header-navigation {
-        display: none;
-        align-items: center;
-        justify-content: center;
-        gap: clamp(12px, 2vw, 24px);
-      }
-
-      .mobile-navigation {
-        position: relative;
-        display: block;
-        margin-left: auto;
-      }
-
-      .button {
-        min-height: 38px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding-inline: 16px;
-        border: 1px solid transparent;
-        border-radius: 6px;
-      }
-
-      .hero {
-        min-height: 600px;
-        display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        align-items: center;
-        gap: clamp(24px, 4vw, 48px);
-        padding: clamp(32px, 5vw, 64px) 24px;
-      }
-
-      .hero-copy {
-        min-width: 0;
-      }
-
-      .hero-copy h1 {
-        max-width: 560px;
-        min-height: 4.5em;
-        font-size: clamp(32px, 4vw, 46px);
-        line-height: 1.08;
-      }
-
-      .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-
-      .hero .route-preview {
-        min-height: 300px;
-      }
-
-      @media (min-width: 1251px) {
-        .header-navigation {
-          display: flex;
-        }
-
-        .mobile-navigation {
-          display: none;
-        }
-      }
-
-      @media (max-width: 760px) {
-        .container {
-          width: min(calc(100% - 36px), 1120px);
-        }
-
-        .site-header {
-          min-height: 58px;
-        }
-
-        .header-content {
-          min-height: 58px;
-          gap: 14px;
-          padding-block: 10px;
-        }
-
-        .hero {
-          min-height: 860px;
-          grid-template-columns: minmax(0, 1fr);
-          gap: 24px;
-          padding: 32px 18px;
-        }
-
-        .hero .route-preview {
-          min-height: 250px;
-        }
-      }
-
-      @media (max-width: 560px) {
-        .container {
-          width: calc(100% - 28px);
-        }
-
-        .site-header {
-          min-height: 62px;
-          padding: 10px 16px 0;
-          border-bottom: 0;
-        }
-
-        .header-content {
-          width: 100%;
-          min-height: 52px;
-          gap: 10px;
-          padding: 6px 10px;
-          border: 1px solid #e2e8eb;
-          border-radius: 9px;
-        }
-
-        .hero {
-          min-height: 860px;
-          gap: 16px;
-          padding: 18px 16px 20px;
-        }
-
-        .hero-copy h1 {
-          margin-bottom: 10px;
-          min-height: 6em;
-          font-size: clamp(30px, 8vw, 36px);
-          line-height: 1.25;
-        }
-
-        .hero-actions {
-          align-items: stretch;
-          flex-direction: column;
-          gap: 8px;
-        }
-
-        .hero-actions .button {
-          width: 100%;
-          min-height: 36px;
-        }
-
-        .hero .route-preview {
-          min-height: 220px;
-        }
-      }
-
-      @media (max-width: 400px) {
-        .hero {
-          min-height: 900px;
-        }
-
-        .hero-copy h1 {
-          min-height: 7.5em;
-        }
-      }
-    </style>
-    <!--Коментар для нового коміту-->
-    <!--Коментар для нового коміту-->
-
-    <!-- Tailwind CSS (CDN) -->
-    <script src="https://cdn.tailwindcss.com" defer></script>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-    <!-- Third-party styles -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
-
-    <!-- Основні власні стилі проєкту -->
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="assets/css/styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GetDrive — маршрути, тренування дорожніх ситуацій і трекер підготовки до практичного іспиту з водіння.">
+  <meta name="keywords" content="GetDrive, практичний іспит, підготовка до водіння, ПДР, тренажер водіння">
+  <meta property="og:title" content="GetDrive — впевнена підготовка до практичного іспиту">
+  <meta property="og:description" content="Маршрути, тренування дорожніх ситуацій і трекер підготовки до практичного іспиту з водіння.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://getdrive.ua/assets/images/GetDrive_logotyp-56.png">
+  <meta property="og:image:alt" content="Логотип GetDrive">
+  <title>GetDrive — впевнена підготовка до практичного іспиту</title>
+  <script>
+    window.tailwind = { config: { darkMode: "class" } };
+    try { if (localStorage.getItem("getdrive-theme") === "dark") document.documentElement.classList.add("dark"); } catch (error) { console.error("Не вдалося прочитати налаштування теми GetDrive.", error); }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/images/GetDrive_logotyp-56.png">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <script src="js/site.js" defer></script>
+  <script src="js/home-preview.js" defer></script>
 </head>
 <body>
-  <div class="page">
-    <!-- Шапка містить бренд і навігацію сайтом. -->
-    <header class="site-header">
-      <div class="container header-content flex items-center justify-between gap-4">
-        <a class="logo min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700" href="#" aria-label="GetDrive — на головну">
-          <img src="assets/images/GetDrive_logotyp-56.png" alt="" width="32" height="32" fetchpriority="high" decoding="async" class="logo-image">
-          <span>GetDrive</span>
-        </a>
-
-        <nav class="header-navigation hidden md:flex" aria-label="Основна навігація">
-          <a class="inline-flex min-h-11 items-center px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700" href="#routes">Маршрути</a>
-          <a class="inline-flex min-h-11 items-center px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700" href="#trainer">Тренажер</a>
-          <a class="inline-flex min-h-11 items-center px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700" href="#attempt-journal">Журнал відповідей</a>
-          <a class="inline-flex min-h-11 items-center px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700" href="#testimonials">Досвід</a>
-          <a class="inline-flex min-h-11 items-center px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700" href="#exam-location">Де іспит</a>
-          <a class="inline-flex min-h-11 items-center px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700" href="#learning-video">Відео</a>
-          <a class="inline-flex min-h-11 items-center px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700" href="#pdr-quiz">Тест ПДР</a>
-        </nav>
-
-        <a class="header-calculator-link focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700" href="#budget-widget">Калькулятор</a>
-        <a class="button button-small button-dark hidden !min-h-9 !px-3 md:inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700" href="#routes">Увійти</a>
-        <details class="mobile-navigation block md:hidden">
-          <summary aria-label="Перемкнути меню навігації" aria-controls="mobile-navigation-links" class="!min-h-11 !min-w-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
-            <span class="menu-icon"></span>
-          </summary>
-          <nav class="mobile-navigation-links" id="mobile-navigation-links" aria-label="Мобільна навігація">
-            <a class="inline-flex min-h-11 items-center px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700" href="#routes">Маршрути</a>
-            <a class="inline-flex min-h-11 items-center px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700" href="#trainer">Тренажер</a>
-            <a class="inline-flex min-h-11 items-center px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700" href="#attempt-journal">Журнал відповідей</a>
-            <a class="inline-flex min-h-11 items-center px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700" href="#testimonials">Досвід</a>
-            <a class="inline-flex min-h-11 items-center px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700" href="#exam-location">Де іспит</a>
-            <a class="inline-flex min-h-11 items-center px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700" href="#learning-video">Навчальні відео</a>
-            <a class="inline-flex min-h-11 items-center px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700" href="#pdr-quiz">Тест ПДР</a>
-            <a class="inline-flex min-h-11 items-center px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700" href="#budget-widget">Калькулятор</a>
-          </nav>
-        </details>
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="GetDrive — головна">
+        <img src="assets/images/GetDrive_logotyp-56.png" alt="" width="36" height="36">
+        <span class="dark:text-green-300">GetDrive</span>
+      </a>
+      <nav class="primary-nav" aria-label="Основна навігація">
+        <a href="index.html" aria-current="page">Головна</a>
+        <a href="routes.html">Маршрути</a>
+        <a href="tracker.html">Трекер</a>
+        <a href="contacts.html">Про нас</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Увімкнути темну тему" aria-pressed="false">Темна тема</button>
+        <a class="button-primary" href="tracker.html">Почати тренування</a>
+        <button class="menu-toggle" type="button" aria-label="Відкрити або закрити навігацію" aria-expanded="false" aria-controls="mobile-nav">Меню</button>
       </div>
-    </header>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Мобільна навігація">
+      <a href="index.html" aria-current="page">Головна</a>
+      <a href="routes.html">Маршрути</a>
+      <a href="tracker.html">Трекер</a>
+      <a href="contacts.html">Про нас і контакти</a>
+    </nav>
+  </header>
 
-    <!-- Єдиний main містить основний вміст сторінки. -->
-    <main class="container">
-      <section class="hero">
-        <div class="hero-copy">
-          <p class="hero-eyebrow">ПРАКТИЧНИЙ ІСПИТ · ЛЬВІВ</p>
-          <h1>Підготовка до практичного іспиту з водіння<br><span id="typed-text" class="typed-accent">Навчальні маршрути у Львові</span></h1>
-          <p>Відпрацьовуйте правила дорожнього руху на схемах перехресть, розв’язуйте ситуації та переглядайте відповіді. Матеріали присвячені підготовці до іспиту у Львові.</p>
-          <div class="hero-actions">
-            <a class="button button-primary !min-h-11 w-full sm:w-auto" href="#trainer">Почати тренування</a>
-            <a class="button button-outline !min-h-11 w-full sm:w-auto" href="#routes">Обрати схему
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-          </div>
-          <div class="hero-note"><span class="note-star">✦</span> 6 навчальних схем · вправи з ПДР · журнал відповідей</div>
+  <main id="main">
+    <section class="container hero" aria-labelledby="hero-title">
+      <section class="scene-card" aria-label="Інтерактивне прев'ю дорожньої ситуації">
+        <div class="scene-card-head">
+          <p>Коротка практика</p>
+          <span class="scene-badge" id="preview-label">Ситуація</span>
         </div>
-
-        <div class="route-preview">
-          <div class="preview-label">Навчальна схема · приклад №2</div>
-          <!-- CSS-схема має текстову назву для допоміжних технологій. -->
-          <div class="map-grid" role="img" aria-label="Навчальна схема перехрестя з поворотом">
-            <span class="map-road map-road-horizontal"></span>
-            <span class="map-road map-road-vertical"></span>
-            <span class="map-route map-route-horizontal"></span>
-            <span class="map-route map-route-vertical"></span>
-            <span class="map-point map-point-start"></span>
-            <span class="map-point map-point-end"></span>
-          </div>
-          <div class="preview-caption">Навчальний приклад перехрестя</div>
-          <div class="map-credit">Схематичне зображення</div>
+        <div class="road-scene" role="img" aria-label="Схематичне рівнозначне перехрестя з автомобілями">
+          <span class="road-marking"></span>
+          <span class="route-line"></span>
+          <span class="car-dot start" aria-hidden="true">A</span>
+          <span class="car-dot other" aria-hidden="true">B</span>
+        </div>
+        <div class="scene-question">
+          <h3 id="preview-question"></h3>
+          <div class="answer-list" id="preview-options" role="radiogroup" aria-label="Варіанти відповіді"></div>
+          <p class="feedback" id="preview-feedback" role="status" aria-live="polite"></p>
+          <button class="button-primary" id="preview-check" type="button" aria-label="Перевірити відповідь на дорожню ситуацію">Перевірити відповідь</button>
+          <button class="button-secondary" id="preview-next" type="button" aria-label="Перейти до наступної дорожньої ситуації" hidden>Наступна ситуація</button>
         </div>
       </section>
 
-      <section class="benefits section-block" id="benefits">
-        <div class="section-heading">
-          <h2>Інструменти для підготовки до іспиту</h2>
-          <p>Перегляньте навчальні схеми, розберіть ситуації ПДР і поверніться до своїх відповідей.</p>
+      <div class="hero-copy">
+        <p class="eyebrow">Практичний іспит · підготовка без поспіху</p>
+        <h1 id="hero-title">На дорозі важлива впевненість.<br><span>Підготуйся з GetDrive.</span></h1>
+        <p>Розбирай типові дорожні ситуації, переглядай навчальні схеми та відстежуй прогрес перед практичним іспитом.</p>
+        <div class="hero-actions">
+          <a class="button-primary" href="routes.html">Переглянути маршрути <span aria-hidden="true">→</span></a>
+          <a class="button-secondary" href="tracker.html">Спробувати симулятор</a>
         </div>
-        <div class="benefit-grid">
-          <article class="benefit-card">
-            <h3>Схеми для тренування</h3>
-            <p>Схематичні приклади перехресть, поворотів і кільцевого руху.</p>
-            <a class="text-link inline-flex min-h-11 items-center" href="#routes">Переглянути схеми</a>
-          </article>
-          <article class="benefit-card">
-            <h3>Тренажер ПДР</h3>
-            <p>Оберіть дію в дорожній ситуації та прочитайте пояснення до відповіді.</p>
-            <a class="text-link inline-flex min-h-11 items-center" href="#trainer">Розв’язати ситуації</a>
-          </article>
-          <article class="benefit-card">
-            <h3>Журнал відповідей</h3>
-            <p>Перегляньте вибрані відповіді та позначки про правильність у цьому браузері.</p>
-            <a class="text-link inline-flex min-h-11 items-center" href="#attempt-journal">Переглянути відповіді</a>
-          </article>
-        </div>
-      </section>
+        <p class="hero-note">Навчальні матеріали для підготовки · історія зберігається у вашому браузері</p>
+      </div>
+    </section>
 
-      <section class="why-section section-block">
+    <section class="section soft" aria-labelledby="benefits-title">
+      <div class="container">
         <div class="section-heading">
-          <h2>Як користуватися матеріалами</h2>
+          <p class="eyebrow">Усе потрібне — поруч</p>
+          <h2 id="benefits-title">Підготовка, що працює на тебе</h2>
+          <p>Практичні інструменти допоможуть повторити правила та побачити, над чим варто попрацювати.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">↗</span>
+            <h3>Навчальні маршрути</h3>
+            <p>Порівнюй схеми, типи ділянок і рівні складності; знаходь потрібну вправу за фільтрами.</p>
+            <a class="text-link" href="routes.html">До каталогу маршрутів →</a>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">✓</span>
+            <h3>Ситуації за ПДР</h3>
+            <p>Відповідай на короткі запитання та одразу читай пояснення до правильної дії.</p>
+            <a class="text-link" href="#preview-question">Спробувати прев'ю ↑</a>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">◎</span>
+            <h3>Трекер спроб</h3>
+            <p>Записуй результати, позначай категорії помилок і стеж за власним прогресом.</p>
+            <a class="text-link" href="tracker.html">Відкрити трекер →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="why-title">
+      <div class="why-grid">
+        <div class="section-heading">
+          <p class="eyebrow">Чому GetDrive</p>
+          <h2 id="why-title">Вчись у своєму темпі — і бач свій поступ</h2>
+          <p>GetDrive — навчальна платформа, що збирає інструменти підготовки в одному зручному місці.</p>
         </div>
         <div class="reason-list">
-          <div class="reason-item"><span class="reason-icon"></span><p>Перегляньте навчальні схеми й зверніть увагу на показані повороти та перехрестя.</p></div>
-          <div class="reason-item"><span class="reason-icon"></span><p>У тренажері оберіть відповідь на ситуацію та прочитайте пояснення.</p></div>
-          <div class="reason-item"><span class="reason-icon"></span><p>У журналі перевірте, на які ситуації ви вже відповідали та де помилилися.</p></div>
-        </div>
-      </section>
-
-      <section class="routes section-block" id="routes">
-        <div class="section-heading">
-          <h2>Схеми для тренування</h2>
-          <p>Це схематичні приклади для тренування, а не підтверджені офіційні маршрути ТСЦ МВС.</p>
-        </div>
-        <div class="route-grid mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-8 sm:grid-cols-2 lg:grid-cols-3 xl:gap-8">
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 ease-out hover:-translate-y-1 hover:shadow-xl">
-            <figure class="relative aspect-[16/9] overflow-hidden bg-slate-100">
-              <a class="route-image-link" href="#" data-fancybox="routes-gallery" data-caption="Навчальна схема №2 — Перехрестя та поворот" aria-label="Відкрити навчальну схему №2">
-              <svg class="h-full w-full" viewBox="0 0 640 360" fill="none" aria-hidden="true">
-                <path d="M0 115H640M0 245H640M205 0V360M435 0V360" stroke="#CBD5E1" stroke-width="54"/>
-                <path d="M0 115H640M0 245H640M205 0V360M435 0V360" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 10"/>
-                <path d="M60 115H435V300" stroke="#2563EB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="60" cy="115" r="15" fill="#2563EB" stroke="white" stroke-width="6"/>
-                <circle cx="435" cy="300" r="15" fill="#2563EB" stroke="white" stroke-width="6"/>
-              </svg>
-              </a>
-              <figcaption class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm">Навчальна схема №2</figcaption>
-              <span class="absolute right-4 top-4 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">Перехрестя й поворот</span>
-            </figure>
-            <div class="flex flex-1 flex-col p-4 sm:p-6 lg:p-8">
-              <header>
-                <h3 class="font-[Raleway] text-base font-semibold leading-snug text-slate-900 sm:text-lg">Перехрестя та поворот</h3>
-              </header>
-              <p class="mt-3 text-sm leading-6 text-slate-600 md:text-base">На схемі показано рух через перехрестя з поворотом на перпендикулярну вулицю.</p>
-              <a class="route-link mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition duration-200 hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" href="#trainer" data-route="2">Тренуватися</a>
-            </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 ease-out hover:-translate-y-1 hover:shadow-xl">
-            <figure class="relative aspect-[16/9] overflow-hidden bg-slate-100">
-              <a class="route-image-link" href="#" data-fancybox="routes-gallery" data-caption="Навчальна схема №3 — Кільцевий рух і з’їзд" aria-label="Відкрити навчальну схему №3">
-              <svg class="h-full w-full" viewBox="0 0 640 360" fill="none" aria-hidden="true">
-                <path d="M0 110H640M0 250H640M190 0V360M450 0V360" stroke="#CBD5E1" stroke-width="54"/>
-                <path d="M0 110H640M0 250H640M190 0V360M450 0V360" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 10"/>
-                <circle cx="320" cy="180" r="64" stroke="#CBD5E1" stroke-width="32"/>
-                <path d="M55 110H256A64 64 0 0 1 384 110H450V300" stroke="#2563EB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="55" cy="110" r="15" fill="#2563EB" stroke="white" stroke-width="6"/>
-                <circle cx="450" cy="300" r="15" fill="#2563EB" stroke="white" stroke-width="6"/>
-              </svg>
-              </a>
-              <figcaption class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm">Навчальна схема №3</figcaption>
-              <span class="absolute right-4 top-4 rounded-full bg-rose-100 px-3 py-1 text-xs font-semibold text-rose-800">Кільцевий рух</span>
-            </figure>
-            <div class="flex flex-1 flex-col p-4 sm:p-6 lg:p-8">
-              <header>
-                <h3 class="font-[Raleway] text-base font-semibold leading-snug text-slate-900 sm:text-lg">Кільцевий рух і з’їзд</h3>
-              </header>
-              <p class="mt-3 text-sm leading-6 text-slate-600 md:text-base">Схема починається на прямій ділянці, проходить через кільце й завершується виїздом на перпендикулярну дорогу.</p>
-              <a class="route-link mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition duration-200 hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" href="#trainer" data-route="3">Тренуватися</a>
-            </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 ease-out hover:-translate-y-1 hover:shadow-xl">
-            <figure class="relative aspect-[16/9] overflow-hidden bg-slate-100">
-              <a class="route-image-link" href="#" data-fancybox="routes-gallery" data-caption="Навчальна схема №5 — Поворот на перехресті" aria-label="Відкрити навчальну схему №5">
-              <svg class="h-full w-full" viewBox="0 0 640 360" fill="none" aria-hidden="true">
-                <path d="M0 115H640M0 245H640M205 0V360M435 0V360" stroke="#CBD5E1" stroke-width="54"/>
-                <path d="M0 115H640M0 245H640M205 0V360M435 0V360" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 10"/>
-                <path d="M60 245H205V115H500" stroke="#2563EB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="60" cy="245" r="15" fill="#2563EB" stroke="white" stroke-width="6"/>
-                <circle cx="500" cy="115" r="15" fill="#2563EB" stroke="white" stroke-width="6"/>
-              </svg>
-              </a>
-              <figcaption class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm">Навчальна схема №5</figcaption>
-              <span class="absolute right-4 top-4 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">Поворот</span>
-            </figure>
-            <div class="flex flex-1 flex-col p-4 sm:p-6 lg:p-8">
-              <header>
-                <h3 class="font-[Raleway] text-base font-semibold leading-snug text-slate-900 sm:text-lg">Поворот на перехресті</h3>
-              </header>
-              <p class="mt-3 text-sm leading-6 text-slate-600 md:text-base">Маршрут схеми переходить із нижньої дороги на поперечну через перехрестя.</p>
-              <a class="route-link mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition duration-200 hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" href="#trainer" data-route="5">Тренуватися</a>
-            </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 ease-out hover:-translate-y-1 hover:shadow-xl">
-            <figure class="relative aspect-[16/9] overflow-hidden bg-slate-100">
-              <a class="route-image-link" href="#" data-fancybox="routes-gallery" data-caption="Навчальна схема №1 — Прямий рух і поворот" aria-label="Відкрити навчальну схему №1">
-              <svg class="h-full w-full" viewBox="0 0 640 360" fill="none" aria-hidden="true">
-                <path d="M0 115H640M0 245H640M205 0V360M435 0V360" stroke="#CBD5E1" stroke-width="54"/>
-                <path d="M60 245H205V115H500" stroke="#2563EB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="60" cy="245" r="15" fill="#2563EB" stroke="white" stroke-width="6"/>
-                <circle cx="500" cy="115" r="15" fill="#2563EB" stroke="white" stroke-width="6"/>
-              </svg>
-              </a>
-              <figcaption class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm">Навчальна схема №1</figcaption>
-              <span class="absolute right-4 top-4 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">Поворот</span>
-            </figure>
-            <div class="flex flex-1 flex-col p-5 sm:p-6">
-              <header><h3 class="font-[Raleway] text-lg font-semibold leading-snug text-slate-900">Прямий рух і поворот</h3></header>
-              <p class="mt-3 text-sm leading-6 text-slate-600">Пряма ділянка зі стартом знизу переходить у поперечну дорогу через перехрестя.</p>
-              <a class="route-link mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition duration-200 hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" href="#trainer" data-route="1">Тренуватися</a>
-            </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 ease-out hover:-translate-y-1 hover:shadow-xl">
-            <figure class="relative aspect-[16/9] overflow-hidden bg-slate-100">
-              <a class="route-image-link" href="#" data-fancybox="routes-gallery" data-caption="Навчальна схема №4 — Послідовність поворотів" aria-label="Відкрити навчальну схему №4">
-              <svg class="h-full w-full" viewBox="0 0 640 360" fill="none" aria-hidden="true">
-                <path d="M0 115H640M0 245H640M205 0V360M435 0V360" stroke="#CBD5E1" stroke-width="54"/>
-                <path d="M60 115H205V300H435V245H560" stroke="#2563EB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="60" cy="115" r="15" fill="#2563EB" stroke="white" stroke-width="6"/>
-                <circle cx="560" cy="245" r="15" fill="#2563EB" stroke="white" stroke-width="6"/>
-              </svg>
-              </a>
-              <figcaption class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm">Навчальна схема №4</figcaption>
-              <span class="absolute right-4 top-4 rounded-full bg-rose-100 px-3 py-1 text-xs font-semibold text-rose-800">Кілька поворотів</span>
-            </figure>
-            <div class="flex flex-1 flex-col p-5 sm:p-6">
-              <header><h3 class="font-[Raleway] text-lg font-semibold leading-snug text-slate-900">Послідовність поворотів</h3></header>
-              <p class="mt-3 text-sm leading-6 text-slate-600">На схемі показано кілька поворотів між паралельними та перпендикулярними вулицями.</p>
-              <a class="route-link mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition duration-200 hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" href="#trainer" data-route="4">Тренуватися</a>
-            </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 ease-out hover:-translate-y-1 hover:shadow-xl">
-            <figure class="relative aspect-[16/9] overflow-hidden bg-slate-100">
-              <a class="route-image-link" href="#" data-fancybox="routes-gallery" data-caption="Навчальна схема №6 — Кільцева ділянка та виїзд" aria-label="Відкрити навчальну схему №6">
-              <svg class="h-full w-full" viewBox="0 0 640 360" fill="none" aria-hidden="true">
-                <path d="M0 115H640M0 245H640M205 0V360M435 0V360" stroke="#CBD5E1" stroke-width="54"/>
-                <circle cx="320" cy="180" r="64" stroke="#CBD5E1" stroke-width="32"/>
-                <path d="M60 245H205V180H256A64 64 0 0 1 384 180H500" stroke="#2563EB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="60" cy="245" r="15" fill="#2563EB" stroke="white" stroke-width="6"/>
-                <circle cx="500" cy="180" r="15" fill="#2563EB" stroke="white" stroke-width="6"/>
-              </svg>
-              </a>
-              <figcaption class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm">Навчальна схема №6</figcaption>
-              <span class="absolute right-4 top-4 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">Кільцевий рух</span>
-            </figure>
-            <div class="flex flex-1 flex-col p-5 sm:p-6">
-              <header><h3 class="font-[Raleway] text-lg font-semibold leading-snug text-slate-900">Кільцева ділянка та виїзд</h3></header>
-              <p class="mt-3 text-sm leading-6 text-slate-600">Під’їзд до кільцевої ділянки показано з нижньої дороги, виїзд — праворуч.</p>
-              <a class="route-link mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition duration-200 hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" href="#trainer" data-route="6">Тренуватися</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="exam-location section-block" id="exam-location" aria-labelledby="exam-location-heading">
-        <div class="section-heading">
-          <h2 id="exam-location-heading">Де проходить практичний іспит?</h2>
-          <p>Перегляньте позначене місце у Львові на карті та уточніть актуальні деталі перед поїздкою.</p>
-        </div>
-        <div class="embed-card map-embed">
-          <button
-            class="embed-placeholder map-placeholder"
-            type="button"
-            data-embed-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2867.694271993263!2d23.944732172804585!3d49.8303990689485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473ae75ab35534cb%3A0xb6ce6e8baaa023dc!2z0KLQtdGA0LjRgtC-0YDRltCw0LvRjNC90LjQuSDRgdC10YDQstGW0YHQvdC40Lkg0YbQtdC90YLRgCDQnNCS0KEg4oSWNDY0MQ!5e0!3m2!1suk!2sua!4v1793739546580!5m2!1suk!2sua"
-            data-embed-title="Карта розташування місця практичного іспиту у Львові"
-            aria-label="Завантажити карту розташування місця практичного іспиту у Львові">
-            <span class="embed-placeholder-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" stroke="currentColor" stroke-width="1.7" />
-                <circle cx="12" cy="9" r="2.3" stroke="currentColor" stroke-width="1.7" />
-              </svg>
-            </span>
-            <span class="embed-placeholder-title">Відкрити карту</span>
-            <span class="embed-placeholder-description">Місце практичного іспиту у Львові</span>
-          </button>
-        </div>
-        <a class="text-link inline-flex min-h-11 items-center" href="https://www.google.com/maps/search/?api=1&amp;query=49.8303990689485%2C23.944732172804585" target="_blank" rel="noopener noreferrer">Відкрити в Google Maps</a>
-      </section>
-
-      <section class="trainer section-block" id="trainer">
-        <div class="section-heading">
-          <h2>Тренажер дорожніх ситуацій</h2>
-          <p>Ситуації спільні для всіх схем. Оберіть відповідь за ПДР і прочитайте пояснення після перевірки.</p>
-        </div>
-        <div class="trainer-selectors">
-          <label class="visually-hidden" for="exam-center">Сервісний центр</label>
-          <select id="exam-center" class="!min-h-11">
-            <option>ТСЦ МВС №4641 (Львів)</option>
-          </select>
-          <label class="visually-hidden" for="route-select">Навчальна схема для позначення у журналі відповідей</label>
-          <select id="route-select" class="!min-h-11">
-            <option value="1">Навчальна схема №1</option>
-            <option value="2">Навчальна схема №2</option>
-            <option value="3">Навчальна схема №3</option>
-            <option value="4">Навчальна схема №4</option>
-            <option value="5">Навчальна схема №5</option>
-            <option value="6">Навчальна схема №6</option>
-          </select>
-        </div>
-        <div class="trainer-content">
-          <div class="trainer-scene">
-            <div class="scene-label" id="scene-label">Ситуація 1 з 5</div>
-            <div class="scene-map" role="img" aria-label="Схематичне зображення дорожньої ситуації">
-              <span class="map-road map-road-horizontal"></span>
-              <span class="map-road map-road-vertical"></span>
-              <span class="car car-red">A</span>
-              <span class="car car-dark">B</span>
-            </div>
-            <p id="scene-prompt">На нерегульованому перехресті рівнозначних доріг автомобіль наближається до вас справа. Як слід діяти?</p>
-            <span class="scene-caption">Ситуація для самостійного аналізу за правилами дорожнього руху</span>
-          </div>
-          <div class="quiz-card">
-            <h3 id="quiz-question">Оберіть правильну дію</h3>
-            <div class="quiz-options" id="quiz-options" role="radiogroup" aria-labelledby="quiz-question">
-              <label class="quiz-option !min-h-11" for="answer-a"><input id="answer-a" type="radio" name="answer" value="0"> Поступитися автомобілю справа</label>
-              <label class="quiz-option !min-h-11" for="answer-b"><input id="answer-b" type="radio" name="answer" value="1"> Проїхати першим</label>
-              <label class="quiz-option !min-h-11" for="answer-c"><input id="answer-c" type="radio" name="answer" value="2"> Подати звуковий сигнал і продовжити рух</label>
-            </div>
-            <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
-            <button class="button button-primary quiz-button !min-h-11 w-full" id="quiz-submit" type="button">Перевірити відповідь</button>
-          </div>
-        </div>
-        <div class="trainer-progress">
-          <span id="progress-label">Ситуація 1 з 5</span>
-          <span id="score-label">Правильних відповідей: 0</span>
-          <span class="progress-track" role="progressbar" aria-label="Прогрес тренажера" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="progress-fill"></span></span>
-        </div>
-      </section>
-
-      <section class="learning-video section-block" id="learning-video" aria-labelledby="learning-video-heading">
-        <div class="section-heading">
-          <h2 id="learning-video-heading">Навчальні відео</h2>
-          <p>Відеорозбір допоможе наочно повторити дорожні ситуації перед практичним іспитом.</p>
-        </div>
-        <div class="embed-card video-embed">
-          <button
-            class="embed-placeholder video-placeholder"
-            type="button"
-            data-embed-src="https://www.youtube.com/embed/XHEAqp27q-Q"
-            data-embed-title="Навчальне відео для підготовки до практичного іспиту з водіння"
-            data-embed-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            aria-label="Дивитися навчальне відео для підготовки до практичного іспиту з водіння">
-            <span class="video-play-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.2a1 1 0 0 1 0 1.8l-9.1 5.2c-.7.4-1.6-.1-1.6-.9V5.8Z" />
-              </svg>
-            </span>
-            <span class="embed-placeholder-title">Дивитися відео</span>
-            <span class="embed-placeholder-description">Навчальний відеорозбір дорожніх ситуацій</span>
-          </button>
-        </div>
-      </section>
-
-      <section class="pdr-quiz section-block" id="pdr-quiz" aria-labelledby="pdr-quiz-heading">
-        <div class="section-heading">
-          <h2 id="pdr-quiz-heading">Перевір свої знання ПДР</h2>
-          <p>Сім запитань про знаки, перехрестя, розмітку та ситуації під час практичного іспиту.</p>
-        </div>
-        <div class="knowledge-quiz" id="knowledge-quiz">
-          <div class="quiz-status">
-            <span id="pdr-progress-label">Запитання 1 із 7</span>
-            <span id="pdr-score-label">Правильних відповідей: 0</span>
-          </div>
-          <div class="progress-track" id="pdr-progress" role="progressbar" aria-label="Прогрес тесту ПДР" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
-            <span id="pdr-progress-fill"></span>
-          </div>
-          <div class="pdr-question-panel" id="pdr-question-panel" aria-live="polite">
-            <fieldset class="pdr-fieldset">
-              <legend class="pdr-question" id="pdr-question"></legend>
-              <div class="pdr-options" id="pdr-options"></div>
-            </fieldset>
-            <p class="pdr-feedback" id="pdr-feedback" role="status" aria-live="polite"></p>
-          </div>
-          <div class="pdr-result" id="pdr-result" role="status" aria-live="polite" hidden></div>
-          <div class="pdr-actions">
-            <button class="button button-primary" id="pdr-check" type="button">Перевірити відповідь</button>
-            <button class="button button-outline" id="pdr-next" type="button" hidden>Наступне запитання</button>
-            <button class="button button-primary" id="pdr-restart" type="button" hidden>Пройти ще раз</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="attempt-journal section-block" id="attempt-journal" aria-labelledby="journal-heading">
-        <div class="section-heading">
-          <h2 id="journal-heading">Журнал відповідей</h2>
-          <p>Тут зберігаються ваші відповіді та їхня правильність у цьому браузері.</p>
-        </div>
-        <div class="journal-summary" id="journal-summary" aria-live="polite"></div>
-        <ol class="journal-list" id="journal-list"></ol>
-      </section>
-
-      <section class="testimonials section-block" id="testimonials">
-        <div class="section-heading">
-          <h2>Відгуки кандидатів</h2>
-          <p>Демонстраційні тексти для перегляду слайдера — це не реальні відгуки кандидатів.</p>
-        </div>
-        <div class="swiper reviews-swiper">
-          <div class="swiper-wrapper">
-            <article class="swiper-slide testimonial-card">
-              <div class="reviewer">
-                <span class="avatar" aria-hidden="true"></span>
-                <div>
-                  <h3>Демо-відгук 1</h3>
-                  <span class="rating">Демонстраційний приклад</span>
-                </div>
-              </div>
-              <p>Перед іспитом найбільше хвилювали перехрестя. Коли розклала ситуації на кроки й потренувалася на схемах, стало простіше зосередитися на пріоритеті та знаках.</p>
-            </article>
-            <article class="swiper-slide testimonial-card">
-              <div class="reviewer">
-                <span class="avatar" aria-hidden="true"></span>
-                <div>
-                  <h3>Демо-відгук 2</h3>
-                  <span class="rating">Демонстраційний приклад</span>
-                </div>
-              </div>
-              <p>Корисно було ще раз пройти повороти й кільцевий рух. Після кожної відповіді можна перечитати пояснення і зрозуміти, що саме пропустив.</p>
-            </article>
-            <article class="swiper-slide testimonial-card">
-              <div class="reviewer">
-                <span class="avatar" aria-hidden="true"></span>
-                <div>
-                  <h3>Демо-відгук 3</h3>
-                  <span class="rating">Демонстраційний приклад</span>
-                </div>
-              </div>
-              <p>Мені допомогло повторення типових дорожніх ситуацій Львова. Тренажер дає змогу не поспішати з відповіддю та перевірити себе перед практикою.</p>
-            </article>
-            <article class="swiper-slide testimonial-card">
-              <div class="reviewer">
-                <span class="avatar" aria-hidden="true"></span>
-                <div>
-                  <h3>Демо-відгук 4</h3>
-                  <span class="rating">Демонстраційний приклад</span>
-                </div>
-              </div>
-              <p>Повертався до схем кілька разів, особливо до послідовності поворотів. Так легше пригадати порядок дій і спокійніше підходити до підготовки.</p>
-            </article>
-          </div>
-          <div class="reviews-controls">
-            <button class="swiper-button-prev" type="button" aria-label="Попередні відгуки"></button>
-            <div class="swiper-pagination"></div>
-            <button class="swiper-button-next" type="button" aria-label="Наступні відгуки"></button>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-block" id="feedback" aria-labelledby="feedback-heading">
-        <div class="mx-auto max-w-2xl">
-          <div class="mb-6 text-center">
-            <p class="mb-2 text-sm font-bold uppercase tracking-widest text-[#28645f]">Зворотний зв'язок</p>
-            <h2 id="feedback-heading" class="text-2xl font-semibold tracking-tight text-slate-800 md:text-3xl">Напишіть нам</h2>
-            <p class="mt-2 text-sm leading-6 text-slate-600 md:text-base">Ми відповімо на ваше питання щодо підготовки до практичного іспиту.</p>
-          </div>
-
-          <form id="feedbackForm" class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm md:p-8">
-            <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-              <div>
-                <label for="username" class="mb-2 block text-sm font-semibold text-slate-700">Ім'я <span aria-hidden="true">*</span></label>
-                <input id="username" name="username" type="text" autocomplete="name" required aria-describedby="usernameError" class="feedback-control min-h-11 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-800 outline-none transition-colors duration-200 focus-visible:border-[#28645f] focus-visible:ring-2 focus-visible:ring-[#a7d3c5]" />
-                <p id="usernameError" class="feedback-error mt-1.5 hidden text-sm text-red-600" role="alert"></p>
-              </div>
-
-              <div>
-                <label for="email" class="mb-2 block text-sm font-semibold text-slate-700">Емейл <span aria-hidden="true">*</span></label>
-                <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="emailError" class="feedback-control min-h-11 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-800 outline-none transition-colors duration-200 focus-visible:border-[#28645f] focus-visible:ring-2 focus-visible:ring-[#a7d3c5]" />
-                <p id="emailError" class="feedback-error mt-1.5 hidden text-sm text-red-600" role="alert"></p>
-              </div>
-
-              <div class="md:col-span-2">
-                <label for="phone" class="mb-2 block text-sm font-semibold text-slate-700">Телефон <span aria-hidden="true">*</span></label>
-                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380XXXXXXXXX" required aria-describedby="phoneHint phoneError" class="feedback-control min-h-11 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-800 outline-none transition-colors duration-200 focus-visible:border-[#28645f] focus-visible:ring-2 focus-visible:ring-[#a7d3c5]" />
-                <p id="phoneHint" class="mt-1.5 text-xs text-slate-500">Формат: +380XXXXXXXXX</p>
-                <p id="phoneError" class="feedback-error mt-1.5 hidden text-sm text-red-600" role="alert"></p>
-              </div>
-
-              <div class="md:col-span-2">
-                <label for="message" class="mb-2 block text-sm font-semibold text-slate-700">Повідомлення <span aria-hidden="true">*</span></label>
-                <textarea id="message" name="message" rows="5" required aria-describedby="messageError" class="feedback-control min-h-32 w-full resize-y rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-800 outline-none transition-colors duration-200 focus-visible:border-[#28645f] focus-visible:ring-2 focus-visible:ring-[#a7d3c5]"></textarea>
-                <p id="messageError" class="feedback-error mt-1.5 hidden text-sm text-red-600" role="alert"></p>
-              </div>
-
-              <div class="md:col-span-2">
-                <div class="flex min-h-11 items-start gap-3">
-                  <input id="agreement" name="agreement" type="checkbox" required aria-describedby="agreementError" class="feedback-checkbox mt-1 h-5 w-5 shrink-0 rounded border-slate-300 text-[#28645f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a7d3c5] focus-visible:ring-offset-2" />
-                  <label for="agreement" class="text-sm leading-6 text-slate-700">Я погоджуюся з політикою конфіденційності <span aria-hidden="true">*</span></label>
-                </div>
-                <p id="agreementError" class="feedback-error mt-1.5 hidden text-sm text-red-600" role="alert"></p>
-              </div>
-
-              <div class="md:col-span-2">
-                <button type="submit" class="min-h-11 w-full rounded-md bg-[#28645f] px-5 py-2.5 text-base font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-[#205852] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28645f] focus-visible:ring-offset-2 md:w-auto">Надіслати</button>
-              </div>
-            </div>
-          </form>
-        </div>
-      </section>
-
-      <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4" role="dialog" aria-modal="true" aria-labelledby="successModalTitle" aria-describedby="successModalDescription">
-        <div class="w-full max-w-md rounded-lg bg-white p-6 text-center shadow-xl md:p-8">
-          <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-green-700" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <h2 id="successModalTitle" class="text-xl font-semibold text-slate-800">Повідомлення надіслано</h2>
-          <p id="successModalDescription" class="mt-3 leading-6 text-slate-600">Дякуємо! Ваше повідомлення успішно надіслано.</p>
-          <button id="closeModal" type="button" class="mt-6 min-h-11 w-full rounded-md bg-[#28645f] px-5 py-2.5 font-semibold text-white transition-colors duration-200 hover:bg-[#205852] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28645f] focus-visible:ring-offset-2 md:w-auto">Закрити</button>
+          <div class="reason-item"><span class="reason-check" aria-hidden="true">✓</span><p><strong>Навчання на прикладах.</strong> Розбирай ситуації, а не просто перечитуй правила.</p></div>
+          <div class="reason-item"><span class="reason-check" aria-hidden="true">✓</span><p><strong>Зворотний зв'язок одразу.</strong> Пояснення допомагає зрозуміти логіку рішення.</p></div>
+          <div class="reason-item"><span class="reason-check" aria-hidden="true">✓</span><p><strong>Твоя історія — під рукою.</strong> Дані трекера зберігаються локально у браузері.</p></div>
+          <div class="reason-item"><span class="reason-check" aria-hidden="true">✓</span><p><strong>Прозоро й без перебільшень.</strong> Схематичні вправи позначені як навчальні матеріали.</p></div>
         </div>
       </div>
+    </section>
 
-      <section class="call-to-action section-block" id="cta">
-        <h2>Продовжіть підготовку до практичного іспиту</h2>
-        <p>Оберіть відповідь у тренажері та перегляньте пояснення до ситуації.</p>
-        <a class="button button-primary !min-h-11 w-full sm:w-auto" href="#trainer">Перейти до тренажера</a>
-      </section>
-
-      <section class="budget-widget section-block" id="budget-widget" aria-labelledby="budget-heading">
-        <div class="section-heading">
-          <h2 id="budget-heading">Калькулятор практичних занять</h2>
-          <p>Складіть орієнтовний бюджет і план підготовки до практичного іспиту.</p>
+    <section class="container section">
+      <div class="cta-band">
+        <div>
+          <h2>Готовий до першого тренування?</h2>
+          <p>Обери маршрут і зафіксуй результат — крок за кроком.</p>
         </div>
-        <div class="budget-layout">
-          <form class="budget-form" id="budget-form" novalidate>
-            <label class="budget-field" for="practice-hours">
-              <span>Годин практики залишилося</span>
-              <input id="practice-hours" name="practice-hours" type="text" value="10" inputmode="decimal" maxlength="16" aria-describedby="practice-hours-error" required>
-              <p class="budget-error" id="practice-hours-error" role="alert" hidden></p>
-            </label>
-            <label class="budget-field" for="driving-school">
-              <span>Автошкола Львова</span>
-              <select id="driving-school" name="driving-school" aria-describedby="hour-price-note">
-                <option value="800">Антарес — 800 грн/год</option>
-                <option value="900">Магістраль — 900 грн/год</option>
-                <option value="750">Сигнал — 750 грн/год</option>
-                <option value="700">Автошкола «Львів» — 700 грн/год</option>
-              </select>
-              <span id="hour-price-note" class="budget-field-note">Тариф орієнтовний; уточнюйте актуальну вартість в автошколі.</span>
-            </label>
-            <label class="budget-field" for="hour-price">
-              <span>Вартість 1 години, грн</span>
-              <input id="hour-price" name="hour-price" type="text" value="800" inputmode="decimal" aria-describedby="hour-price-error" readonly required>
-              <p class="budget-error" id="hour-price-error" role="alert" hidden></p>
-            </label>
-            <label class="budget-field" for="transmission-type">
-              <span>Тип коробки передач</span>
-              <select id="transmission-type" name="transmission-type">
-                <option value="1">Механіка (МКПП) — стандартний тариф</option>
-                <option value="1.15">Автомат (АКПП) — коефіцієнт ×1.15</option>
-              </select>
-            </label>
-            <label class="flex min-h-11 items-center gap-3 text-sm font-semibold text-slate-700">
-              <input id="tsc-car-model" name="tsc-car-model" type="checkbox" class="h-5 w-5 shrink-0 accent-green-500">
-              <span>Практика на авто моделі ТСЦ (Toyota Corolla) (+150 грн/год)</span>
-            </label>
-            <button class="budget-submit" id="calc-budget-btn" type="submit">Розрахувати план підготовки</button>
-          </form>
-
-          <aside class="budget-result" aria-labelledby="budget-result-heading">
-            <p class="budget-result-label">Ваш орієнтовний план</p>
-            <h3 id="budget-result-heading">Результат розрахунку</h3>
-            <p class="budget-total" id="total-budget" aria-live="polite">—</p>
-            <p class="budget-result-caption">Загальний бюджет підготовки</p>
-            <dl class="budget-details">
-              <div>
-                <dt>Занять по 1,5 год</dt>
-                <dd id="budget-lessons">—</dd>
-              </div>
-              <div>
-                <dt>Вартість 1 години з урахуванням тарифу</dt>
-                <dd id="effective-hour-price">—</dd>
-              </div>
-            </dl>
-            <p class="budget-recommendation" id="budget-recommendation" aria-live="polite">Заповніть дані, щоб отримати рекомендацію.</p>
-          </aside>
-        </div>
-      </section>
-    </main>
-
-    <!-- Нижня частина сайту збирає довідкові посилання та контакти. -->
-    <footer class="bg-[#28645f] px-4 py-8 text-slate-200 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
-      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 xl:gap-10">
-        <section aria-labelledby="footer-brand">
-          <a class="inline-flex min-h-11 items-center gap-2 rounded text-white transition-colors duration-200 hover:text-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300" href="#" aria-label="GetDrive — на головну">
-            <img src="assets/images/GetDrive_logotyp-56.png" alt="" width="32" height="32" loading="lazy" decoding="async" class="h-8 w-8">
-            <span id="footer-brand" class="font-[Raleway] text-lg font-bold">GetDrive</span>
-          </a>
-          <p class="mt-4 max-w-xs text-sm leading-6 text-slate-300 md:text-base">Навчальні схеми, ситуації з ПДР і журнал відповідей для підготовки до практичного іспиту у Львові.</p>
-        </section>
-
-        <nav aria-label="Додаткова навігація">
-          <h2 class="mb-4 font-semibold text-white">Навігація</h2>
-          <ul class="grid gap-3 text-sm">
-            <li><a class="inline-flex min-h-11 items-center rounded text-sm text-slate-300 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 md:text-base" href="#benefits">Про платформу</a></li>
-            <li><a class="inline-flex min-h-11 items-center rounded text-sm text-slate-300 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 md:text-base" href="#testimonials">Відгуки</a></li>
-            <li><a class="inline-flex min-h-11 items-center rounded text-sm text-slate-300 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 md:text-base" href="#cta">Почати підготовку</a></li>
-          </ul>
-        </nav>
-
-        <nav aria-label="Послуги та корисні посилання">
-          <h2 class="mb-4 font-semibold text-white">Послуги</h2>
-          <ul class="grid gap-3 text-sm">
-            <li><a class="inline-flex min-h-11 items-center rounded text-sm text-slate-300 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 md:text-base" href="#routes">Схеми для тренування</a></li>
-            <li><a class="inline-flex min-h-11 items-center rounded text-sm text-slate-300 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 md:text-base" href="#trainer">Тренажер ПДР</a></li>
-            <li><a class="inline-flex min-h-11 items-center rounded text-sm text-slate-300 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 md:text-base" href="#attempt-journal">Журнал відповідей</a></li>
-          </ul>
-        </nav>
-
-        <section aria-labelledby="footer-contact">
-          <h2 id="footer-contact" class="mb-4 font-semibold text-white">Контакти та соцмережі</h2>
-          <address class="grid gap-3 text-sm not-italic md:text-base">
-            <a class="inline-flex min-h-11 w-fit items-center rounded text-slate-300 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300" href="mailto:hello@getdrive.ua">hello@getdrive.ua</a>
-          </address>
-          <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm">
-            <li><a class="inline-flex min-h-11 items-center rounded text-slate-300 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a class="inline-flex min-h-11 items-center rounded text-slate-300 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-          </ul>
-        </section>
-
-        <p class="border-t border-slate-700 pt-5 text-sm text-slate-300 md:col-span-2 lg:col-span-4">© 2026 GetDrive. Всі права захищені.</p>
+        <a class="button-primary" href="tracker.html">Почати підготовку <span aria-hidden="true">→</span></a>
       </div>
-    </footer>
-  </div>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
-  <script src="js/app.js" defer></script>
-  <script src="js/pdr-quiz.js" defer></script>
-  <script src="js/budget-widget.js" defer></script>
-  <script src="assets/js/validation.js" defer></script>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <section>
+        <a class="brand footer-brand" href="index.html"><img src="assets/images/GetDrive_logotyp-56.png" alt="" width="36" height="36"><span>GetDrive</span></a>
+        <p>Інструменти для підготовки до практичного іспиту з водіння.</p>
+      </section>
+      <nav aria-label="Навігація у футері"><h2>Платформа</h2><ul><li><a href="index.html">Головна</a></li><li><a href="routes.html">Каталог маршрутів</a></li><li><a href="tracker.html">Тренажер і трекер</a></li></ul></nav>
+      <nav aria-label="Інформація"><h2>Дізнатися більше</h2><ul><li><a href="contacts.html">Про GetDrive</a></li><li><a href="contacts.html#faq">Поширені запитання</a></li><li><a href="contacts.html#contact-form">Зворотний зв'язок</a></li></ul></nav>
+      <section><h2>Контакти</h2><address><a href="mailto:hello@getdrive.ua">hello@getdrive.ua</a></address></section>
+      <p class="footer-copy">© 2026 GetDrive. Навчальні схеми не замінюють офіційні матеріали ТСЦ МВС.</p>
+    </div>
+  </footer>
 </body>
 </html>

@@ -42,8 +42,8 @@
     const field = fields[input.id];
     if (!field) return;
 
-    input.classList.remove("border-green-500");
-    input.classList.add("border-red-500");
+    input.classList.remove("is-success");
+    input.classList.add("is-error");
     field.error.textContent = message;
     field.error.classList.remove("hidden");
     input.setAttribute("aria-invalid", "true");
@@ -54,7 +54,7 @@
     const field = fields[input.id];
     if (!field) return;
 
-    input.classList.remove("border-red-500", "border-green-500");
+    input.classList.remove("is-error", "is-success", "border-red-500", "border-green-500");
     field.error.textContent = "";
     field.error.classList.add("hidden");
     input.setAttribute("aria-invalid", "false");
@@ -65,8 +65,8 @@
     const field = fields[input.id];
     if (!field) return;
 
-    input.classList.remove("border-red-500");
-    input.classList.add("border-green-500");
+    input.classList.remove("is-error");
+    input.classList.add("is-success");
     field.error.textContent = "";
     field.error.classList.add("hidden");
     input.setAttribute("aria-invalid", "false");
@@ -76,13 +76,14 @@
   function validateName() {
     const input = fields.username.input;
     const value = input.value.trim();
+    const namePattern = /^[\p{L}\p{M}]+(?:[ '\u2019\u02BC-][\p{L}\p{M}]+)*$/u;
 
     if (!value) {
       showError(input, "Введіть ім’я.");
       return false;
     }
-    if (value.length < 2) {
-      showError(input, "Ім’я має містити мінімум 2 символи.");
+    if (value.length < 2 || value.length > 80 || !namePattern.test(value)) {
+      showError(input, "Введіть ім’я літерами; можна використовувати пробіли, дефіс або апостроф (2–80 символів).");
       return false;
     }
 
@@ -94,14 +95,14 @@
   function validateEmail() {
     const input = fields.email.input;
     const value = input.value.trim();
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+    const emailPattern = /^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?)+$/i;
 
     if (!value) {
       showError(input, "Введіть електронну пошту.");
       return false;
     }
     if (!emailPattern.test(value)) {
-      showError(input, "Введіть коректний формат email.");
+      showError(input, "Введіть коректну адресу email.");
       return false;
     }
 

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Трекер спроб і симулятор практичного іспиту GetDrive. Фіксуйте результати, маршрути й помилки ПДР.">
+  <meta name="keywords" content="трекер водіння, симулятор іспиту, підготовка до практичного іспиту, помилки ПДР, водіння">
+  <meta property="og:title" content="Трекер підготовки — GetDrive">
+  <meta property="og:description" content="Трекер спроб і симулятор практичного іспиту GetDrive. Фіксуйте результати, маршрути й помилки ПДР.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://getdrive.ua/assets/images/GetDrive_logotyp-56.png">
+  <meta property="og:image:alt" content="Логотип GetDrive">
+  <title>Трекер підготовки — GetDrive</title>
+  <script>
+    window.tailwind = { config: { darkMode: "class" } };
+    try { if (localStorage.getItem("getdrive-theme") === "dark") document.documentElement.classList.add("dark"); } catch (error) { console.error("Не вдалося прочитати налаштування теми GetDrive.", error); }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/images/GetDrive_logotyp-56.png">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <script src="js/site.js" defer></script>
+  <script src="js/tracker.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="GetDrive — головна"><img src="assets/images/GetDrive_logotyp-56.png" alt="" width="36" height="36"><span class="dark:text-green-300">GetDrive</span></a>
+      <nav class="primary-nav" aria-label="Основна навігація"><a href="index.html">Головна</a><a href="routes.html">Маршрути</a><a href="tracker.html" aria-current="page">Трекер</a><a href="contacts.html">Про нас</a></nav>
+      <div class="nav-actions"><button class="theme-toggle" data-theme-toggle type="button" aria-label="Увімкнути темну тему" aria-pressed="false">Темна тема</button><a class="button-primary" href="routes.html">Обрати маршрут</a><button class="menu-toggle" type="button" aria-label="Відкрити або закрити навігацію" aria-expanded="false" aria-controls="mobile-nav">Меню</button></div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Мобільна навігація"><a href="index.html">Головна</a><a href="routes.html">Маршрути</a><a href="tracker.html" aria-current="page">Трекер</a><a href="contacts.html">Про нас і контакти</a></nav>
+  </header>
+  <main id="main" class="container">
+    <section class="page-intro">
+      <p class="eyebrow">Практика і прогрес</p>
+      <h1>Трекер підготовки</h1>
+      <p>Пройди симуляцію або додай власну спробу. Відстежуй результат і категорії помилок — історія зберігається лише в цьому браузері.</p>
+    </section>
+    <div class="tracker-layout">
+      <div class="stack">
+        <section class="panel" aria-labelledby="simulator-title">
+          <div class="panel-body">
+            <p class="eyebrow">Три короткі тести за ПДР</p>
+            <h2 id="simulator-title">Симулятор іспиту</h2>
+            <p class="panel-description">Відповідай на ситуації та отримай результат. Дві правильні відповіді з трьох зараховують симуляцію; помилки потраплять у трекер.</p>
+            <div class="field">
+              <label for="sim-test">Оберіть набір запитань</label>
+              <select id="sim-test">
+                <option value="test-1">Тест 1 · пріоритет і маневри</option>
+                <option value="test-2">Тест 2 · знаки та безпека</option>
+                <option value="test-3">Тест 3 · ситуації на дорозі</option>
+              </select>
+            </div>
+            <div id="simulator-question" class="sim-question" hidden>
+              <h3 id="simulator-prompt"></h3>
+              <div id="simulator-options" class="answer-list" role="radiogroup" aria-label="Варіанти відповіді"></div>
+              <p id="simulator-feedback" class="tracker-status" role="status" aria-live="polite"></p>
+              <div class="sim-controls"><button id="sim-check" class="button-primary" type="button" aria-label="Перевірити відповідь">Перевірити</button><button id="sim-next" class="button-secondary" type="button" aria-label="Перейти до наступного питання" hidden>Наступна ситуація</button></div>
+            </div>
+            <div class="sim-controls"><button id="sim-start" class="button-primary" type="button" aria-label="Почати вибраний тест">Почати симуляцію</button></div>
+            <p id="simulator-status" class="tracker-status" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="attempt-title">
+          <div class="panel-body">
+            <p class="eyebrow">Заповни після поїздки</p>
+            <h2 id="attempt-title">Додати власну спробу</h2>
+            <p class="panel-description">Внеси результат практичного іспиту або тренувальної поїздки та відзнач ПДР-категорії, які хочеш повторити.</p>
+            <form id="attempt-form">
+              <div class="form-grid">
+                <div class="field"><label for="attempt-date">Дата спроби</label><input id="attempt-date" name="date" type="date" required></div>
+                <div class="field"><label for="attempt-route">Маршрут</label><select id="attempt-route" name="route" required>
+                  <option value="1">Схема маршруту №1</option><option value="2">Схема маршруту №2</option><option value="3">Схема маршруту №3</option><option value="4">Схема маршруту №4</option>
+                  <option value="5">Схема маршруту №5</option><option value="6">Схема маршруту №6</option><option value="7">Схема маршруту №7</option><option value="8">Схема маршруту №8</option>
+                  <option value="9">Схема маршруту №9</option><option value="10">Схема маршруту №10</option><option value="11">Схема маршруту №11</option><option value="12">Схема маршруту №12</option>
+                  <option value="13">Схема маршруту №13</option><option value="14">Схема маршруту №14</option><option value="15">Схема маршруту №15</option><option value="16">Схема маршруту №16</option>
+                </select></div>
+                <div class="field full"><label for="attempt-outcome">Результат</label><select id="attempt-outcome" name="outcome"><option value="passed">Складено</option><option value="failed">Не складено</option></select></div>
+                <fieldset class="field full mistakes-fieldset">
+                  <legend class="field-label">Категорії помилок (необов'язково)</legend>
+                  <div class="check-list">
+                    <label class="check-option"><input type="checkbox" name="mistakes" value="priority"> Пріоритет і перехрестя</label>
+                    <label class="check-option"><input type="checkbox" name="mistakes" value="signs"> Дорожні знаки</label>
+                    <label class="check-option"><input type="checkbox" name="mistakes" value="markings"> Розмітка</label>
+                    <label class="check-option"><input type="checkbox" name="mistakes" value="maneuvers"> Маневрування та смуги</label>
+                    <label class="check-option"><input type="checkbox" name="mistakes" value="pedestrians"> Пішохідні переходи</label>
+                    <label class="check-option"><input type="checkbox" name="mistakes" value="observation"> Оглядовість і контроль</label>
+                    <label class="check-option"><input type="checkbox" name="mistakes" value="speed"> Швидкість і дистанція</label>
+                    <label class="check-option"><input type="checkbox" name="mistakes" value="parking"> Зупинка і стоянка</label>
+                    <label class="check-option"><input type="checkbox" name="mistakes" value="lights"> Світлові прилади</label>
+                  </div>
+                </fieldset>
+                <div class="field full"><label for="custom-mistake">Інша помилка (необов'язково)</label><input id="custom-mistake" name="custom-mistake" type="text" maxlength="100" placeholder="Наприклад, не перевірив сліпу зону"><p class="field-hint">До 100 символів; запис буде доданий до історії цієї спроби.</p></div>
+              </div>
+              <div class="form-actions"><button class="button-primary" type="submit" aria-label="Зберегти результат власної спроби">Зберегти спробу</button><a class="button-secondary" href="routes.html">Переглянути маршрути</a></div>
+              <p id="tracker-status" class="tracker-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <aside class="stack" aria-label="Підсумок та історія">
+        <section class="panel" aria-labelledby="readiness-title">
+          <div class="panel-body">
+            <p class="eyebrow">Орієнтир для підготовки</p>
+            <h2 id="readiness-title">Готовність</h2>
+            <div class="stats-grid">
+              <div class="stat-card"><span>Індекс готовності</span><strong id="readiness-value">0%</strong></div>
+              <div class="stat-card"><span>Усього спроб</span><strong id="attempts-count">0</strong></div>
+              <div class="stat-card"><span>Частка складених</span><strong id="pass-rate">—</strong></div>
+            </div>
+            <div class="progress-track readiness-progress" role="progressbar" aria-label="Індекс готовності" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="readiness-bar" class="progress-fill"></div></div>
+            <p id="readiness-note" class="tracker-status"></p>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="history-title">
+          <div class="panel-head"><div><h2 id="history-title" class="panel-heading">Історія спроб</h2></div></div>
+          <div class="panel-body"><ol id="attempt-history" class="history-list"></ol><p id="history-status" class="tracker-status" role="status" aria-live="polite"></p></div>
+        </section>
+        <p class="catalog-summary">Індекс готовності — орієнтовна метрика для самоперевірки, а не прогноз результату офіційного іспиту. Зміна браузера або очищення його даних видаляє локальну історію.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <section><a class="brand footer-brand" href="index.html"><img src="assets/images/GetDrive_logotyp-56.png" alt="" width="36" height="36"><span>GetDrive</span></a><p>Інструменти для підготовки до практичного іспиту з водіння.</p></section>
+      <nav aria-label="Навігація у футері"><h2>Платформа</h2><ul><li><a href="index.html">Головна</a></li><li><a href="routes.html">Каталог маршрутів</a></li><li><a href="tracker.html">Тренажер і трекер</a></li></ul></nav>
+      <nav aria-label="Інформація"><h2>Дізнатися більше</h2><ul><li><a href="contacts.html">Про GetDrive</a></li><li><a href="contacts.html#faq">Поширені запитання</a></li><li><a href="contacts.html#contact-form">Зворотний зв'язок</a></li></ul></nav>
+      <section><h2>Контакти</h2><address><a href="mailto:hello@getdrive.ua">hello@getdrive.ua</a></address></section>
+      <p class="footer-copy">© 2026 GetDrive. Навчальні схеми не замінюють офіційні матеріали ТСЦ МВС.</p>
+    </div>
+  </footer>
+</body>
+</html>

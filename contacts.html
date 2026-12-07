@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Дізнайтеся більше про GetDrive, перегляньте відповіді на поширені запитання та зв'яжіться з нами.">
+  <meta name="keywords" content="GetDrive, контакти, FAQ водіння, калькулятор практичних занять, зворотний зв'язок">
+  <meta property="og:title" content="Про нас і контакти — GetDrive">
+  <meta property="og:description" content="Дізнайтеся більше про GetDrive, перегляньте відповіді на поширені запитання та зв'яжіться з нами.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://getdrive.ua/assets/images/GetDrive_logotyp-56.png">
+  <meta property="og:image:alt" content="Логотип GetDrive">
+  <title>Про нас і контакти — GetDrive</title>
+  <script>
+    window.tailwind = { config: { darkMode: "class" } };
+    try { if (localStorage.getItem("getdrive-theme") === "dark") document.documentElement.classList.add("dark"); } catch (error) { console.error("Не вдалося прочитати налаштування теми GetDrive.", error); }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/images/GetDrive_logotyp-56.png">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <script src="js/site.js" defer></script>
+  <script src="js/budget-widget.js" defer></script>
+  <script src="assets/js/validation.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="GetDrive — головна"><img src="assets/images/GetDrive_logotyp-56.png" alt="" width="36" height="36"><span class="dark:text-green-300">GetDrive</span></a>
+      <nav class="primary-nav" aria-label="Основна навігація"><a href="index.html">Головна</a><a href="routes.html">Маршрути</a><a href="tracker.html">Трекер</a><a href="contacts.html" aria-current="page">Про нас</a></nav>
+      <div class="nav-actions"><button class="theme-toggle" data-theme-toggle type="button" aria-label="Увімкнути темну тему" aria-pressed="false">Темна тема</button><a class="button-primary" href="#contact-form">Написати нам</a><button class="menu-toggle" type="button" aria-label="Відкрити або закрити навігацію" aria-expanded="false" aria-controls="mobile-nav">Меню</button></div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Мобільна навігація"><a href="index.html">Головна</a><a href="routes.html">Маршрути</a><a href="tracker.html">Трекер</a><a href="contacts.html" aria-current="page">Про нас і контакти</a></nav>
+  </header>
+  <main id="main" class="container">
+    <section class="page-intro">
+      <p class="eyebrow">Про платформу</p>
+      <h1>Підготовка, яка стає зрозумілішою</h1>
+      <p>GetDrive — навчальна вебплатформа для повторення правил дорожнього руху, практики ситуацій і відстеження власних тренувань перед практичним іспитом.</p>
+    </section>
+    <section class="about-grid section" aria-label="Про GetDrive">
+      <article class="about-card"><h2>Навчальні матеріали</h2><p>Ситуації та схеми допомагають розбирати типові маневри й пригадувати послідовність безпечних дій.</p></article>
+      <article class="about-card"><h2>Особистий темп</h2><p>Тренуйся у зручний час: історія та налаштування теми зберігаються у локальному сховищі браузера.</p></article>
+      <article class="about-card"><h2>Відкриті обмеження</h2><p>Схеми маршрутів ТСЦ №4641 опубліковані ГСЦ МВС, але окремі оцінки складності та типів ділянок у каталозі є редакційними.</p></article>
+    </section>
+
+    <section class="section soft" id="budget-widget" aria-labelledby="budget-heading">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Планування практики</p>
+          <h2 id="budget-heading">Калькулятор практичних занять</h2>
+          <p>Оціни бюджет і кількість занять, потрібних для запланованих годин водіння.</p>
+        </div>
+        <div class="budget-layout">
+          <form class="panel budget-form" id="budget-form" novalidate>
+            <div class="field">
+              <label for="practice-hours">Годин практики залишилося</label>
+              <input id="practice-hours" name="practice-hours" type="text" value="10" inputmode="decimal" maxlength="16" required>
+              <p id="practice-hours-error" class="field-error" role="alert" hidden></p>
+              <p class="field-hint">Введи години від 0,5 до 200; десяткове значення можна записати через кому.</p>
+            </div>
+            <div class="field">
+              <label for="hour-price">Вартість 1 години, грн</label>
+              <input id="hour-price" name="hour-price" type="text" value="800" inputmode="decimal" maxlength="16" required>
+              <p id="hour-price-error" class="field-error" role="alert" hidden></p>
+            </div>
+            <div class="field">
+              <label for="driving-school">Орієнтовний тариф автошколи</label>
+              <select id="driving-school" name="driving-school">
+                <option value="800">Базовий тариф · 800 грн/год</option>
+                <option value="1000">Розширене заняття · 1000 грн/год</option>
+                <option value="1200">Інтенсивне заняття · 1200 грн/год</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="transmission-type">Тип коробки передач</label>
+              <select id="transmission-type" name="transmission-type">
+                <option value="1">Механіка · стандартний тариф</option>
+                <option value="1.15">Автомат · коефіцієнт ×1,15</option>
+              </select>
+            </div>
+            <div class="checkbox-row">
+              <input id="tsc-car-model" name="tsc-car-model" type="checkbox">
+              <label for="tsc-car-model">Автомобіль моделі ТСЦ (+150 грн/год)</label>
+            </div>
+            <button class="button-primary" id="calc-budget-btn" type="submit" aria-label="Розрахувати бюджет практичних занять">Розрахувати план</button>
+          </form>
+
+          <aside class="budget-result" aria-labelledby="budget-result-heading">
+            <p class="budget-result-label">Орієнтовний план</p>
+            <h3 id="budget-result-heading">Вартість занять</h3>
+            <p class="budget-total" id="total-budget" aria-live="polite">—</p>
+            <p class="budget-result-caption">Розрахунок допоможе спланувати практичні виїзди.</p>
+            <dl class="budget-details">
+              <div><dt>Занять по 1,5 год</dt><dd id="budget-lessons">—</dd></div>
+              <div><dt>Ефективна ціна за годину</dt><dd id="effective-hour-price">—</dd></div>
+            </dl>
+            <p id="budget-recommendation" class="budget-recommendation"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="section-heading"><p class="eyebrow">Маєш запитання?</p><h2 id="faq-title">Поширені запитання</h2><p>Коротко про матеріали платформи та збереження даних.</p></div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Чи є маршрути на сайті офіційними маршрутами ТСЦ МВС?</summary><p>Каталог містить схеми, опубліковані ГСЦ МВС для ТСЦ №4641. Перевіряйте на сайті сервісного центру актуальність матеріалів і вимоги до іспиту.</p></details>
+        <details class="faq-item"><summary>Де зберігаються мої спроби та налаштування?</summary><p>У localStorage цього браузера на вашому пристрої. Дані не надсилаються на сервер. Очищення даних браузера або використання іншого пристрою прибере доступ до цієї історії.</p></details>
+        <details class="faq-item"><summary>Як розраховується відсоток готовності?</summary><p>Це орієнтовне середнє за п'ятьма останніми спробами: складена спроба починається зі 100 балів, нескладена — з 50; кожна позначена категорія помилок зменшує оцінку на 8 балів. Це не прогноз результату іспиту.</p></details>
+        <details class="faq-item"><summary>Чи надсилає форма повідомлення на сервер?</summary><p>Ні. У цій демонстраційній версії форма перевіряє введені дані у браузері та показує підтвердження, але не передає повідомлення адресату.</p></details>
+      </div>
+    </section>
+
+    <section class="section" id="contact-form" aria-labelledby="contact-title">
+      <div class="section-heading"><p class="eyebrow">Зворотний зв'язок</p><h2 id="contact-title">Напишіть нам</h2><p>Запитання чи пропозиція? Заповніть форму — поля перевіряються на пристрої регулярними виразами.</p></div>
+      <div class="contact-layout">
+        <aside class="contact-info">
+          <h2>Контакти GetDrive</h2>
+          <p>Ми відкриті до запитань і побажань щодо навчальних матеріалів платформи.</p>
+          <p><strong>Email</strong><br><a href="mailto:hello@getdrive.ua">hello@getdrive.ua</a></p>
+          <p><strong>Важливо</strong><br>Форма демонстраційна й не надсилає дані на сервер.</p>
+        </aside>
+        <form id="feedbackForm" class="contact-card contact-form" novalidate>
+          <div class="field">
+            <label for="username">Ім'я <span aria-hidden="true">*</span></label>
+            <input id="username" name="username" type="text" autocomplete="name" maxlength="80" required aria-describedby="usernameError">
+            <p id="usernameError" class="field-error hidden" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="emailError">
+            <p id="emailError" class="field-error hidden" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Телефон <span aria-hidden="true">*</span></label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380XXXXXXXXX" required aria-describedby="phoneHint phoneError">
+            <p id="phoneHint" class="field-hint">Формат: +380 і дев'ять цифр без пробілів.</p>
+            <p id="phoneError" class="field-error hidden" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="message">Повідомлення <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="5" minlength="10" required aria-describedby="messageError"></textarea>
+            <p id="messageError" class="field-error hidden" role="alert"></p>
+          </div>
+          <div>
+            <div class="checkbox-row">
+              <input id="agreement" name="agreement" type="checkbox" required aria-describedby="agreementError">
+              <label for="agreement">Погоджуюся на обробку введених даних у межах цієї демонстраційної форми. <span aria-hidden="true">*</span></label>
+            </div>
+            <p id="agreementError" class="field-error hidden" role="alert"></p>
+          </div>
+          <button type="submit" class="button-primary" aria-label="Перевірити форму та показати підтвердження">Перевірити й надіслати</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="successModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="successModalTitle" aria-describedby="successModalDescription">
+    <div class="modal-card">
+      <div class="feature-icon modal-icon" aria-hidden="true">✓</div>
+      <h2 id="successModalTitle">Форму перевірено</h2>
+      <p id="successModalDescription">Дякуємо! Усі поля заповнені коректно. У цій демонстраційній версії повідомлення не надсилається на сервер.</p>
+      <button id="closeModal" type="button" class="button-primary" aria-label="Закрити повідомлення про форму">Закрити</button>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <section><a class="brand footer-brand" href="index.html"><img src="assets/images/GetDrive_logotyp-56.png" alt="" width="36" height="36"><span>GetDrive</span></a><p>Інструменти для підготовки до практичного іспиту з водіння.</p></section>
+      <nav aria-label="Навігація у футері"><h2>Платформа</h2><ul><li><a href="index.html">Головна</a></li><li><a href="routes.html">Каталог маршрутів</a></li><li><a href="tracker.html">Тренажер і трекер</a></li></ul></nav>
+      <nav aria-label="Інформація"><h2>Дізнатися більше</h2><ul><li><a href="contacts.html">Про GetDrive</a></li><li><a href="#faq">Поширені запитання</a></li><li><a href="#contact-form">Зворотний зв'язок</a></li></ul></nav>
+      <section><h2>Контакти</h2><address><a href="mailto:hello@getdrive.ua">hello@getdrive.ua</a></address></section>
+      <p class="footer-copy">© 2026 GetDrive. Навчальні схеми не замінюють офіційні матеріали ТСЦ МВС.</p>
+    </div>
+  </footer>
+</body>
+</html>
