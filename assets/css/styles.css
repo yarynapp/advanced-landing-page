@@ -78,7 +78,8 @@ img, svg { max-width: 100%; }
   backdrop-filter: blur(14px);
 }
 .header-inner, .container, .footer-inner {
-  width: min(1120px, calc(100% - clamp(32px, 6vw, 96px)));
+  width: calc(100% - 64px);
+  max-width: 1120px;
   margin-inline: auto;
 }
 .header-inner {
@@ -552,7 +553,7 @@ html.dark .result-badge.failed { background: #450a0a; }
   .tracker-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
-  .header-inner, .container, .footer-inner { width: min(100% - 32px, 1120px); }
+  .header-inner, .container, .footer-inner { width: calc(100% - 32px); max-width: 1120px; }
   .header-inner { min-height: 66px; }
   .primary-nav { display: none; }
   .nav-actions { margin-left: auto; }
@@ -575,6 +576,7 @@ html.dark .result-badge.failed { background: #450a0a; }
   .mobile-nav a { min-height: 44px; display: flex; align-items: center; border-radius: 9px; padding: 8px 12px; color: var(--muted); }
   .mobile-nav a[aria-current="page"], .mobile-nav a:hover { background: var(--surface-soft); color: var(--ink); }
   .hero { grid-template-columns: 1fr; grid-template-areas: "scene" "copy"; gap: 30px; padding-block: 24px; }
+  .hero-copy, .section-heading, .page-intro { padding-inline: 0; }
   .hero-copy > p:not(.eyebrow) { font-size: 16px; }
   .road-scene { min-height: 210px; }
   .section { padding-block: 55px; }
