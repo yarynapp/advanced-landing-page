@@ -389,11 +389,13 @@ html.dark .notice { border-color: #854d0e; background: #422006; color: #fef3c7; 
 .route-swiper .route-card { height: 100%; }
 .route-swiper:not(.swiper-initialized) .swiper-wrapper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .route-slider-controls {
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  display: flex;
   align-items: center;
-  gap: 16px;
-  width: 100%;
+  justify-content: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
   margin-top: 22px;
 }
 .route-slider-controls[hidden], .route-empty[hidden] { display: none; }
