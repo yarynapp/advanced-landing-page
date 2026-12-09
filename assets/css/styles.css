@@ -78,7 +78,7 @@ img, svg { max-width: 100%; }
   backdrop-filter: blur(14px);
 }
 .header-inner, .container, .footer-inner {
-  width: min(1120px, calc(100% - 40px));
+  width: min(1120px, calc(100% - clamp(32px, 6vw, 96px)));
   margin-inline: auto;
 }
 .header-inner {
@@ -187,7 +187,12 @@ html.dark .button-primary { color: #052e16; }
   letter-spacing: .13em;
   text-transform: uppercase;
 }
-.hero-copy { grid-area: copy; align-self: start; }
+.hero-copy {
+  grid-area: copy;
+  align-self: center;
+  max-width: 590px;
+  padding-left: clamp(0px, 1.5vw, 18px);
+}
 .scene-card { grid-area: scene; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { line-height: 1.18; letter-spacing: -.035em; }
@@ -297,7 +302,11 @@ h1 span { color: var(--green); }
 
 .section { padding-block: 76px; }
 .section.soft { padding-inline: max(20px, calc((100% - 1120px) / 2)); background: var(--surface-soft); }
-.section-heading { max-width: 670px; margin-bottom: 32px; }
+.section-heading {
+  max-width: 670px;
+  margin-bottom: 32px;
+  padding-left: clamp(0px, 1.5vw, 18px);
+}
 .section-heading h2 { margin-bottom: 12px; font-size: clamp(30px, 3.8vw, 44px); }
 .section-heading p { margin-bottom: 0; color: var(--muted); }
 .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -334,7 +343,10 @@ h1 span { color: var(--green); }
 .cta-band h2 { margin-bottom: 8px; font-size: 27px; }
 .cta-band p { margin: 0; color: #cbd5e1; }
 
-.page-intro { padding-block: 64px 32px; }
+.page-intro {
+  padding-block: 64px 32px;
+  padding-inline: clamp(0px, 1.5vw, 18px);
+}
 .page-intro h1 { margin-bottom: 14px; font-size: clamp(38px, 5vw, 54px); }
 .page-intro > p:last-child { max-width: 760px; margin-bottom: 0; color: var(--muted); font-size: 17px; }
 .notice {
