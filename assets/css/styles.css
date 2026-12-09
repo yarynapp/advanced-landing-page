@@ -388,13 +388,29 @@ html.dark .notice { border-color: #854d0e; background: #422006; color: #fef3c7; 
 .route-swiper .swiper-slide { height: auto; }
 .route-swiper .route-card { height: 100%; }
 .route-swiper:not(.swiper-initialized) .swiper-wrapper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.route-slider-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 22px; }
+.route-slider-controls {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: 22px;
+}
 .route-slider-controls[hidden], .route-empty[hidden] { display: none; }
 .route-slider-controls button { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--green); cursor: pointer; font-size: 22px; }
 .route-slider-controls button:hover { border-color: var(--green); background: var(--green-soft); }
 .route-slider-controls button.swiper-button-disabled { opacity: .4; cursor: not-allowed; }
-.route-swiper-pagination { position: static; width: auto !important; }
-.route-swiper-pagination .swiper-pagination-bullet { background: var(--green); opacity: .3; }
+.route-swiper-pagination {
+  position: static;
+  width: 100% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  transform: none !important;
+}
+.route-swiper-pagination .swiper-pagination-bullet { width: 8px; height: 8px; margin: 0 !important; background: var(--green); opacity: .3; }
 .route-swiper-pagination .swiper-pagination-bullet-active { opacity: 1; }
 .route-empty { margin-top: 0; }
 .route-card { overflow: hidden; box-shadow: none; }

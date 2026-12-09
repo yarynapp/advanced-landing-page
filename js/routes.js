@@ -34,8 +34,7 @@
         pagination: {
           el: ".route-swiper-pagination",
           clickable: true,
-          dynamicBullets: true,
-          dynamicMainBullets: 5,
+          dynamicBullets: false,
         },
         breakpoints: {
           681: { slidesPerView: 2 },
